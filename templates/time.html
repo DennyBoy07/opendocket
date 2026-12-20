@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Time tracking{% endblock %}
+{% block content %}
+<h1>Time tracking</h1>
+<div class="card"><h2>Log time</h2>
+<form method="post" class="row">
+<select name="matter_id" required>{% for m in matters %}<option value="{{ m.id }}">{{ m.number }} — {{ m.title }} ({{ m.billing_type }})</option>{% endfor %}</select>
+<input name="hours" type="number" step="0.05" min="0.05" placeholder="Hours" required>
+<input name="rate" type="number" step="0.01" placeholder="Rate $/h" required>
+<input name="date" type="date" value="{{ today }}">
+<input name="description" placeholder="What did you do?">
+<button class="btn" type="submit">Log time</button></form></div>
+<table><tr><th>Date</th><th>Matter</th><th>By</th><th>Hours</th><th>Rate</th><th>Amount</th><th>Billed</th></tr>
+{% for t in entries %}<tr><td>{{ t.date }}</td><td>{{ t.number }}</td><td>{{ t.name }}</td><td>{{ t.hours }}</td><td>${{ t.rate }}</td><td>${{ "%.2f"|format(t.hours*t.rate) }}</td><td>{{ "yes" if t.billed else "no" }}</td></tr>{% endfor %}
+</table>
+<p><a class="btn" href="/billing">Go to billing →</a></p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<h1>Tasks</h1>
+<div class="card"><h2>Add task</h2>
+<form method="post" class="row">
+<input name="title" placeholder="Task" required>
+<select name="matter_id"><option value="">— No matter —</option>{% for m in matters %}<option value="{{ m.id }}">{{ m.number }} — {{ m.title }}</option>{% endfor %}</select>
+<select name="assignee_id"><option value="">— Unassigned —</option>{% for u in users %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}</select>
+<input name="due" type="date"><select name="priority"><option>normal</option><option>high</option><option>low</option></select>
+<button class="btn" type="submit">Add task</button></form></div>
+<div class="card"><h2>Task templates</h2>
+<form method="post" class="row"><input type="hidden" name="action" value="template">
+<input name="name" placeholder="Template name, e.g. New litigation matter" required>
+<textarea name="items" rows="2" placeholder="One task per line"></textarea>
+<button class="btn small" type="submit">Save template</button></form>
+{% for t in templates %}<p><b>{{ t.name }}</b>
+<form method="post" action="/tasks/template/{{ t.id }}/apply" class="row">
+<select name="matter_id"><option value="">— No matter —</option>{% for m in matters %}<option value="{{ m.id }}">{{ m.number }}</option>{% endfor %}</select>
+<button class="btn small ghost" type="submit">Apply to matter</button></form></p>{% endfor %}
+</div>
+<table><tr><th>Task</th><th>Matter</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr>
+{% for t in tasks %}<tr><td>{{ t.title }}</td><td>{{ t.number }}</td><td>{{ t.due }}</td><td>{{ t.priority }}</td><td>{{ t.status }}</td>
+<td>{% if t.status=='open' %}<form method="post" action="/tasks/{{ t.id }}/done"><button class="btn small" type="submit">Done</button></form>{% endif %}</td></tr>{% endfor %}
+</table>
+{% endblock %}

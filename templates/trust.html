@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Trust accounting{% endblock %}
+{% block content %}
+<h1>Trust accounting (IOLTA)</h1>
+<p class="muted">Every client has a separate ledger inside the trust account. A payment or transfer that would take any client ledger below zero is refused — the commingling safeguard. Three-way reconciliation compares bank balance, trust ledger total and the sum of client ledgers.</p>
+<div class="card"><h2>Trust accounts</h2>
+<table><tr><th>Account</th><th>Bank</th><th>Balance</th></tr>
+{% for a in accounts %}<tr><td>{{ a.name }}</td><td>{{ a.bank }}</td><td>${{ "%.2f"|format(a.balance) }}</td></tr>{% endfor %}
+</table>
+<form method="post" class="row"><input type="hidden" name="action" value="account">
+<input name="name" placeholder="Account name, e.g. IOLTA Trust Account" required><input name="bank" placeholder="Bank">
+<button class="btn small" type="submit">Add trust account</button></form></div>
+<div class="card"><h2>Post trust entry</h2>
+<form method="post" class="row"><input type="hidden" name="action" value="entry">
+<select name="trust_account_id">{% for a in accounts %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select>
+<select name="client_id">{% for c in clients %}<option value="{{ c.id }}">{{ c.first_name }} {{ c.last_name }}{{ c.company }}</option>{% endfor %}</select>
+<select name="matter_id"><option value="">— No matter —</option>{% for m in matters %}<option value="{{ m.id }}">{{ m.number }}</option>{% endfor %}</select>
+<select name="kind"><option value="receipt">Receipt (+)</option><option value="payment">Payment (−)</option></select>
+<input name="amount" type="number" step="0.01" placeholder="Amount $" required>
+<input name="date" type="date" value="{{ today }}">
+<input name="description" placeholder="Description"><input name="ref" placeholder="Ref">
+<button class="btn small" type="submit">Post entry</button></form></div>
+<div class="card"><h2>Client trust balances</h2>
+<table><tr><th>Client</th><th>Balance</th></tr>
+{% for cid, bal in balances.items() %}<tr><td>{{ clients|selectattr("id","equalto",cid)|map(attribute="first_name")|join("") }} {{ clients|selectattr("id","equalto",cid)|map(attribute="last_name")|join("") }}</td><td>${{ "%.2f"|format(bal) }}</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Three-way reconciliation</h2>
+<form method="post" class="row"><input type="hidden" name="action" value="reconcile">
+<select name="trust_account_id">{% for a in accounts %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select>
+<input name="bank_balance" type="number" step="0.01" placeholder="Bank statement balance $" required>
+<input name="date" type="date" value="{{ today }}">
+<button class="btn small" type="submit">Run reconciliation</button></form>
+<table><tr><th>Date</th><th>Account</th><th>Bank</th><th>Ledger</th><th>Clients</th><th>Status</th></tr>
+{% for r in recs %}<tr><td>{{ r.date }}</td><td>{{ r.name }}</td><td>${{ "%.2f"|format(r.bank_balance) }}</td><td>${{ "%.2f"|format(r.ledger_balance) }}</td><td>${{ "%.2f"|format(r.client_total) }}</td><td><span class="pill {{ 'closed' if r.status=='balanced' else 'issued' }}">{{ r.status }}</span></td></tr>{% endfor %}
+</table></div>
+<h2>Recent trust entries</h2>
+<table><tr><th>Date</th><th>Client</th><th>Matter</th><th>Type</th><th>Amount</th><th>Description</th></tr>
+{% for t in entries %}<tr><td>{{ t.date }}</td><td>{{ t.first_name }} {{ t.last_name }}{{ t.company }}</td><td>{{ t.number }}</td><td>{{ t.kind }}</td><td>${{ "%.2f"|format(t.amount) }}</td><td>{{ t.description }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

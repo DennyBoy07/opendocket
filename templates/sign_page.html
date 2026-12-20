@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sign document{% endblock %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:40px auto">
+<h1>Sign: {{ req.doc_name }}</h1>
+<p>Signer: <b>{{ req.first_name }} {{ req.last_name }}</b></p>
+<p class="muted">By typing your name below you agree to sign this document. The signature, time and IP address are recorded.</p>
+<form method="post">
+<label>Type your full name to sign</label><input name="typed_name" required>
+<button class="btn" type="submit">Sign document</button></form>
+</div>
+{% endblock %}

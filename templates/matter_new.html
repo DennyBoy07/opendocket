@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}New matter{% endblock %}
+{% block content %}
+<h1>New matter</h1>
+<div class="card"><form method="post">
+  <label>Title</label><input name="title" required placeholder="e.g. Alvarez v. Meridian Homes — breach of contract">
+  <div class="row">
+    <div><label>Client</label><select name="client_id">{% for c in contacts %}<option value="{{ c.id }}">{{ c.first_name }} {{ c.last_name }}{{ c.company }}</option>{% endfor %}</select></div>
+    <div><label>Practice area</label><input name="practice_area" value="General"></div>
+    <div><label>Stage</label><select name="stage">{% for s in stages %}<option>{{ s }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="row">
+    <div><label>Billing type</label><select name="billing_type"><option value="hourly">Hourly</option><option value="flat">Flat fee</option><option value="contingency">Contingency</option></select></div>
+    <div><label>Hourly rate ($)</label><input name="rate" type="number" step="0.01" value="350"></div>
+    <div><label>Flat fee ($)</label><input name="flat_fee" type="number" step="0.01" value="0"></div>
+    <div><label>Contingency (%)</label><input name="contingency_pct" type="number" step="0.01" value="0"></div>
+  </div>
+  <div class="row">
+    <div><label>Matter budget ($)</label><input name="budget" type="number" step="0.01" value="0"></div>
+    <div><label>Currency</label><input name="currency" value="USD"></div>
+    <div><label>Responsible attorney</label><input name="attorney"></div>
+    <div><label>Open date</label><input name="open_date" type="date" value="{{ today }}"></div>
+  </div>
+  <label>Description</label><textarea name="description" rows="3"></textarea>
+  <button class="btn" type="submit">Create matter</button>
+</form></div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ inv.number }}{% endblock %}
+{% block content %}
+<h1>Invoice {{ inv.number }} — {{ inv.mnumber }}</h1>
+<p><span class="pill {{ inv.status }}">{{ inv.status }}</span> Issued {{ inv.issue_date }} · Due {{ inv.due_date }} · {{ inv.currency }}</p>
+<table><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th>UTBMS</th></tr>
+{% for l in lines %}<tr><td>{{ l.description }}</td><td>{{ l.qty }}</td><td>${{ "%.2f"|format(l.rate) }}</td><td>${{ "%.2f"|format(l.amount) }}</td><td class="mono">{{ l.utbms }}</td></tr>{% endfor %}
+</table>
+<p><b>Total: ${{ "%.2f"|format(inv.total) }}</b> · Paid: ${{ "%.2f"|format(inv.paid) }} · Balance: ${{ "%.2f"|format(inv.total - inv.paid) }}</p>
+<div class="card"><h2>Actions</h2>
+<div class="row">
+<form method="post"><input type="hidden" name="action" value="approve"><button class="btn small" type="submit">Approve</button></form>
+<form method="post"><input type="hidden" name="action" value="issue"><button class="btn small" type="submit">Issue</button></form>
+<form method="post"><input type="hidden" name="action" value="void"><button class="btn small danger" type="submit">Void</button></form>
+<a class="btn small ghost" href="/billing/{{ inv.id }}/ledes">Download LEDES 1998B</a>
+</div></div>
+<div class="card"><h2>Record payment</h2>
+<form method="post" class="row"><input type="hidden" name="action" value="pay">
+<input name="amount" type="number" step="0.01" placeholder="Amount $" required>
+<select name="method"><option value="card">Card</option><option value="ach">ACH / eCheck</option><option value="check">Check</option><option value="cash">Cash</option></select>
+<input name="reference" placeholder="Reference">
+<label style="flex:0"><input type="checkbox" name="from_trust" style="width:auto"> Pay from trust funds</label>
+<label style="flex:0"><input type="checkbox" name="via_stripe" style="width:auto"> Charge online via Stripe (needs key)</label>
+<button class="btn small" type="submit">Record payment</button></form>
+<p class="muted">Online card/ACH payments use the firm's Stripe key (Settings → Integrations, BYOK). Without a key, record payments manually here.</p>
+<h3>Payments</h3>
+<table><tr><th>Date</th><th>Method</th><th>Amount</th><th>From trust</th><th>Reference</th></tr>
+{% for p in payments %}<tr><td>{{ p.date }}</td><td>{{ p.method }}</td><td>${{ "%.2f"|format(p.amount) }}</td><td>{{ "yes" if p.trust_applied else "no" }}</td><td>{{ p.reference }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

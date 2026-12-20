@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Client portal{% endblock %}
+{% block content %}
+<h1>Your matters</h1>
+<p class="muted">Signed in as {{ pu.email }} · <a href="/portal/logout">Log out</a></p>
+{% for m in matters %}<div class="card"><h2>{{ m.number }} — {{ m.title }}</h2>
+<p><span class="pill {{ m.status }}">{{ m.status }}</span> {{ m.stage }} · {{ m.practice_area }}</p>
+<form method="post" action="/portal/message"><input type="hidden" name="matter_id" value="{{ m.id }}">
+<textarea name="body" rows="2" placeholder="Message your firm…" required></textarea>
+<button class="btn small" type="submit">Send message</button></form></div>{% endfor %}
+<h2>Your invoices</h2>
+<table><tr><th>Invoice</th><th>Status</th><th>Total</th><th>Paid</th><th>Balance</th></tr>
+{% for i in invoices %}<tr><td>{{ i.number }}</td><td>{{ i.status }}</td><td>${{ "%.2f"|format(i.total) }}</td><td>${{ "%.2f"|format(i.paid) }}</td><td>${{ "%.2f"|format(i.total - i.paid) }}</td></tr>{% endfor %}
+</table>
+<h2>Documents shared with you</h2>
+<table><tr><th>Name</th><th>Folder</th><th>Version</th></tr>
+{% for d in docs %}<tr><td>{{ d.name }}</td><td>{{ d.folder }}</td><td>v{{ d.version }}</td></tr>{% endfor %}
+</table>
+<h2>Messages</h2>
+{% for msg in messages %}<p><b>{{ msg.sender_type }}</b> <span class="muted">{{ msg.created }}</span><br>{{ msg.body }}</p>{% endfor %}
+{% endblock %}

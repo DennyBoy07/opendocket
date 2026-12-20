@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:40px auto">
+  <h1>Sign in to OpenDocket</h1>
+  <p class="muted">Free, open-source legal practice management. Demo login: <b>admin@opendocket.local</b> / <b>demo1234</b></p>
+  <form method="post">
+    <label>Email</label><input name="email" type="email" required>
+    <label>Password</label><input name="password" type="password" required>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="muted">Client? <a href="/portal/login">Go to the client portal →</a></p>
+</div>
+{% endblock %}

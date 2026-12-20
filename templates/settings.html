@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<form method="post">
+<div class="card"><h2>Firm</h2>
+<div class="row">
+<div><label>Firm name</label><input name="firm_name" value="{{ current.firm_name }}"></div>
+<div><label>Firm email</label><input name="firm_email" value="{{ current.firm_email }}"></div>
+<div><label>Firm phone</label><input name="firm_phone" value="{{ current.firm_phone }}"></div>
+<div><label>Currency</label><input name="currency" value="{{ current.currency or 'USD' }}"></div>
+</div></div>
+<div class="card"><h2>AI — bring your own key</h2>
+<div class="row">
+<div><label>API key (OpenAI-compatible)</label><input name="ai_api_key" value="{{ current.ai_api_key }}" placeholder="sk-… (stored locally, never sent anywhere else)"></div>
+<div><label>Base URL</label><input name="ai_base_url" value="{{ current.ai_base_url or 'https://api.openai.com/v1' }}"></div>
+<div><label>Model</label><input name="ai_model" value="{{ current.ai_model or 'gpt-4o-mini' }}"></div>
+</div></div>
+<div class="card"><h2>Integrations — bring your own key</h2>
+<div class="row">
+<div><label>Stripe secret key (online payments)</label><input name="stripe_key" value="{{ current.stripe_key }}" placeholder="sk_live_… — leave blank to record payments manually"></div>
+<div><label>SMTP host (email)</label><input name="smtp_host" value="{{ current.smtp_host }}" placeholder="smtp.example.com"></div>
+<div><label>SMTP port</label><input name="smtp_port" value="{{ current.smtp_port or '587' }}"></div>
+<div><label>SMTP user</label><input name="smtp_user" value="{{ current.smtp_user }}"></div>
+<div><label>SMTP password</label><input name="smtp_password" type="password" value="{{ current.smtp_password }}"></div>
+</div>
+<p class="muted">Google / Outlook calendar two-way sync: connect the firm's account — ICS export works today (<a href="/calendar/ics">download .ics</a>). QuickBooks/Xero: export bills and contacts as CSV (<a href="/reports/export/bills">bills</a> · <a href="/reports/export/contacts">contacts</a>).</p></div>
+<div class="card"><h2>Custom fields</h2>
+<table><tr><th>Entity</th><th>Name</th><th>Type</th></tr>
+{% for f in fields %}<tr><td>{{ f.entity }}</td><td>{{ f.name }}</td><td>{{ f.field_type }}</td></tr>{% endfor %}
+</table>
+<div class="row"><select name="new_field_entity"><option value="matter">matter</option><option value="contact">contact</option></select>
+<input name="new_field_name" placeholder="Field name"><select name="new_field_type"><option>text</option><option>number</option><option>date</option></select></div></div>
+<div class="card"><h2>Roles &amp; users</h2>
+<table><tr><th>Role</th><th>Permissions</th></tr>
+{% for r in roles %}<tr><td>{{ r.name }}</td><td class="mono">{{ r.perms }}</td></tr>{% endfor %}
+</table>
+<table><tr><th>User</th><th>Email</th><th>Role</th></tr>
+{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role_name }}</td></tr>{% endfor %}
+</table>
+<div class="row"><input name="new_role_name" placeholder="New role name">
+<input name="new_user_name" placeholder="New user name"><input name="new_user_email" type="email" placeholder="New user email">
+<input name="new_user_password" placeholder="Password"><select name="new_user_role"><option value="">— role —</option>{% for r in roles %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></div></div>
+<div class="card"><h2>API keys &amp; webhooks</h2>
+<table><tr><th>Key</th><th>Scopes</th><th>Created</th></tr>
+{% for k in keys %}<tr><td>{{ k.name }}</td><td>{{ k.scopes }}</td><td>{{ k.created }}</td></tr>{% endfor %}
+</table>
+<form method="post" action="/settings/api-key" class="row"><input name="name" placeholder="Key name, e.g. Zapier"><input name="scopes" value="read"><button class="btn small" type="submit">Create API key</button></form>
+<table><tr><th>URL</th><th>Event</th><th>Active</th></tr>
+{% for h in hooks %}<tr><td>{{ h.url }}</td><td>{{ h.event }}</td><td>{{ h.active }}</td></tr>{% endfor %}
+</table>
+<form method="post" action="/settings/webhook" class="row"><input name="url" placeholder="https://example.com/hook" required><input name="event" placeholder="Event, e.g. invoice.issued"><button class="btn small" type="submit">Add webhook</button></form></div>
+<button class="btn" type="submit">Save settings</button></form>
+{% endblock %}

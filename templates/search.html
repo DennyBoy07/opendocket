@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<form method="get" action="/search" class="row"><input name="q" value="{{ q }}" placeholder="Matter, contact or document…"><button class="btn" type="submit">Search</button></form>
+{% if q %}
+<h2>Matters</h2>
+{% for m in matters %}<p><a href="/matters/{{ m.id }}">{{ m.number }} — {{ m.title }}</a></p>{% else %}<p class="muted">None.</p>{% endfor %}
+<h2>Contacts</h2>
+{% for c in contacts %}<p><a href="/contacts/{{ c.id }}">{{ c.first_name }} {{ c.last_name }}{{ c.company }}</a></p>{% else %}<p class="muted">None.</p>{% endfor %}
+<h2>Documents</h2>
+{% for d in docs %}<p>{{ d.name }} ({{ d.folder }})</p>{% else %}<p class="muted">None.</p>{% endfor %}
+{% endif %}
+{% endblock %}

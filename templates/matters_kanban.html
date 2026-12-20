@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Matter board{% endblock %}
+{% block content %}
+<h1>Matters — kanban</h1>
+<p><a class="btn ghost" href="/matters">List view</a> <a class="btn" href="/matters/new">+ New matter</a></p>
+<div class="kanban">
+{% for s in stages %}<div class="col"><h3>{{ s }}</h3>
+{% for m in by_stage[s] %}<div class="item"><b>{{ m.number }}</b><br><a href="/matters/{{ m.id }}">{{ m.title }}</a><br><span class="muted">{{ m.first_name }} {{ m.last_name }}{{ m.company }}</span></div>{% endfor %}
+</div>{% endfor %}
+</div>
+{% endblock %}

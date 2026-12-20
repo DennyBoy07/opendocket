@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Matters{% endblock %}
+{% block content %}
+<h1>Matters</h1>
+<p><a class="btn" href="/matters/new">+ New matter</a>
+<a class="btn ghost" href="/matters?view=kanban">Kanban board</a>
+<a class="btn ghost" href="/conflicts">Conflict check</a>
+<a class="btn ghost" href="/reports/export/matters">Export CSV</a></p>
+<table><tr><th>No.</th><th>Matter</th><th>Client</th><th>Practice area</th><th>Stage</th><th>Billing</th><th>Status</th></tr>
+{% for m in matters %}<tr><td class="mono">{{ m.number }}</td>
+<td><a href="/matters/{{ m.id }}">{{ m.title }}</a></td>
+<td>{{ m.first_name }} {{ m.last_name }}{{ m.company }}</td>
+<td>{{ m.practice_area }}</td><td>{{ m.stage }}</td><td>{{ m.billing_type }}</td>
+<td><span class="pill {{ m.status }}">{{ m.status }}</span></td></tr>{% endfor %}
+</table>
+{% endblock %}

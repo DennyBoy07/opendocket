@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<div class="card"><h2>Profitability by matter</h2>
+<table><tr><th>Matter</th><th>Billed</th><th>Collected</th><th>Outstanding</th></tr>
+{% for p in profit %}<tr><td>{{ p.number }} — {{ p.title }}</td><td>${{ "%.2f"|format(p.billed) }}</td><td>${{ "%.2f"|format(p.collected) }}</td><td>${{ "%.2f"|format(p.billed - p.collected) }}</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Productivity by team member</h2>
+<table><tr><th>Person</th><th>Hours</th><th>Value</th></tr>
+{% for p in productivity %}<tr><td>{{ p.name }}</td><td>{{ "%.1f"|format(p.hours) }}</td><td>${{ "%.2f"|format(p.value) }}</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Trust balances by client</h2>
+<table><tr><th>Client</th><th>Balance</th></tr>
+{% for t in trust_sum %}<tr><td>{{ t.first_name }} {{ t.last_name }}{{ t.company }}</td><td>${{ "%.2f"|format(t.bal) }}</td></tr>{% endfor %}
+</table></div>
+<p><b>Total accounts receivable: ${{ "%.2f"|format(ar_total) }}</b></p>
+<p><a class="btn ghost" href="/reports/export/bills">Export bills CSV</a></p>
+{% endblock %}
