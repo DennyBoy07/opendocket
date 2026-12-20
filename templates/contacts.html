@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Contacts{% endblock %}
+{% block content %}
+<h1>Contacts</h1>
+<div class="card"><h2>Add contact</h2>
+<form method="post" class="row">
+<select name="kind"><option value="person">Person</option><option value="company">Company</option></select>
+<input name="first_name" placeholder="First name"><input name="last_name" placeholder="Last name">
+<input name="company" placeholder="Company"><input name="email" type="email" placeholder="Email">
+<input name="phone" placeholder="Phone"><input name="address" placeholder="Address">
+<button class="btn" type="submit">Add contact</button></form></div>
+<table><tr><th>Name</th><th>Company</th><th>Email</th><th>Phone</th></tr>
+{% for c in contacts %}<tr><td><a href="/contacts/{{ c.id }}">{{ c.first_name }} {{ c.last_name }}</a></td><td>{{ c.company }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td></tr>{% endfor %}
+</table>
+<p><a class="btn ghost" href="/reports/export/contacts">Export CSV</a> <a class="btn ghost" href="/import">Import CSV →</a></p>
+{% endblock %}

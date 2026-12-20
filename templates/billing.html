@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+{% block content %}
+<h1>Billing</h1>
+<div class="card"><h2>Draft a bill (pre-bill)</h2>
+<form method="post" action="/billing/draft" class="row">
+<select name="matter_id">{% for m in matters %}<option value="{{ m.id }}">{{ m.number }} — {{ m.title }}</option>{% endfor %}</select>
+<button class="btn" type="submit">Draft bill from unbilled time &amp; expenses</button></form>
+<form method="post" action="/billing/batch"><button class="btn ghost" type="submit">Batch invoicing — draft bills for all matters with unbilled work</button></form></div>
+<h2>Invoices</h2>
+<table><tr><th>No.</th><th>Matter</th><th>Client</th><th>Status</th><th>Total</th><th>Paid</th></tr>
+{% for i in invoices %}<tr><td><a href="/billing/{{ i.id }}">{{ i.number }}</a></td><td>{{ i.number }}</td>
+<td>{{ i.first_name }} {{ i.last_name }}{{ i.company }}</td><td><span class="pill {{ i.status }}">{{ i.status }}</span></td>
+<td>${{ "%.2f"|format(i.total) }}</td><td>${{ "%.2f"|format(i.paid) }}</td></tr>{% endfor %}
+</table>
+<h2>Unbilled time</h2>
+<table><tr><th>Date</th><th>Matter</th><th>Description</th><th>Hours</th><th>Amount</th></tr>
+{% for t in unbilled_time %}<tr><td>{{ t.date }}</td><td>{{ t.number }}</td><td>{{ t.description }}</td><td>{{ t.hours }}</td><td>${{ "%.2f"|format(t.hours*t.rate) }}</td></tr>{% endfor %}
+</table>
+<h2>Unbilled expenses</h2>
+<table><tr><th>Date</th><th>Matter</th><th>Description</th><th>Amount</th></tr>
+{% for e in unbilled_exp %}<tr><td>{{ e.date }}</td><td>{{ e.number }}</td><td>{{ e.description }}</td><td>${{ "%.2f"|format(e.amount) }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

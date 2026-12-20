@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Audit trail{% endblock %}
+{% block content %}
+<h1>Audit trail</h1>
+<p class="muted">Every financial move, status change, conflict check and AI draft is logged here.</p>
+<table><tr><th>When</th><th>Who</th><th>Action</th><th>Entity</th><th>Detail</th></tr>
+{% for r in rows %}<tr><td class="mono">{{ r.created }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{{ r.entity }} #{{ r.entity_id }}</td><td>{{ r.detail }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Conflict check{% endblock %}
+{% block content %}
+<h1>Conflict-of-interest check</h1>
+<p class="muted">Searches every contact by exact and Soundex (phonetic) match, and shows the matters each match touches — run this before opening a matter.</p>
+<div class="card"><form method="post" class="row">
+<input name="name" value="{{ query }}" placeholder="Name to check, e.g. Alvarez" required>
+<button class="btn" type="submit">Run check</button></form></div>
+{% if query %}
+<h2>Results for “{{ query }}” — {{ matches|length }} match(es)</h2>
+{% for m in matches %}<div class="card"><b>{{ m.full }}</b> — {{ m.contact.email }}
+{% if m.matters %}<ul>{% for mm in m.matters %}<li>{{ mm.number }} — {{ mm.title }}</li>{% endfor %}</ul>
+{% else %}<p class="muted">No matters on file.</p>{% endif %}</div>
+{% else %}<p class="muted">No matches — clear to proceed, but record the check in the audit trail (done automatically).</p>{% endfor %}
+{% endif %}
+{% endblock %}

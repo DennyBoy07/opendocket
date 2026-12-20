@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Document automation{% endblock %}
+{% block content %}
+<h1>Document automation — merge fields</h1>
+<p class="muted">Available fields: <span class="mono">{{client_name}} {{matter_number}} {{matter_title}} {{practice_area}} {{firm_name}} {{date}} {{attorney}} {{client_address}}</span></p>
+<div class="card"><form method="post">
+<label>Matter</label><select name="matter_id">{% for m in matters %}<option value="{{ m.id }}">{{ m.number }} — {{ m.title }}</option>{% endfor %}</select>
+<label>Template text</label><textarea name="template" rows="8">Dear {{client_name}},
+
+Re: {{matter_title}} ({{matter_number}})
+
+This letter confirms our engagement. {{firm_name}} will act for you in this matter, with {{attorney}} as responsible attorney.
+
+Dated {{date}}.</textarea>
+<button class="btn" type="submit">Generate</button></form></div>
+{% if result %}<div class="card"><h2>Generated document</h2><pre>{{ result }}</pre></div>{% endif %}
+{% endblock %}

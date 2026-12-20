@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Accounting{% endblock %}
+{% block content %}
+<h1>Legal accounting</h1>
+<div class="grid">
+  <div class="stat"><b>${{ "%.2f"|format(totals.debits) }}</b><span>Total debits</span></div>
+  <div class="stat"><b>${{ "%.2f"|format(totals.credits) }}</b><span>Total credits</span></div>
+  <div class="stat"><b>${{ "%.2f"|format(totals.debits - totals.credits) }}</b><span>Net (should be 0 when balanced)</span></div>
+</div>
+<div class="card"><h2>General ledger</h2>
+<form method="post" action="/accounting/gl" class="row">
+<input name="account" placeholder="Account, e.g. Operating cash" required>
+<select name="kind"><option value="debit">Debit</option><option value="credit">Credit</option></select>
+<input name="amount" type="number" step="0.01" placeholder="Amount $" required>
+<input name="date" type="date" value="{{ today }}"><input name="description" placeholder="Description">
+<button class="btn small" type="submit">Post entry</button></form>
+<table><tr><th>Date</th><th>Account</th><th>Type</th><th>Amount</th><th>Description</th></tr>
+{% for g in gl %}<tr><td>{{ g.date }}</td><td>{{ g.account }}</td><td>{{ g.kind }}</td><td>${{ "%.2f"|format(g.amount) }}</td><td>{{ g.description }}</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Accounts receivable aging</h2>
+<table><tr><th>Invoice</th><th>Matter</th><th>Client</th><th>Due</th><th>Balance</th></tr>
+{% for i in ar %}<tr><td>{{ i.number }}</td><td>{{ i.number }}</td><td>{{ i.first_name }} {{ i.last_name }}</td><td>{{ i.due_date }}</td><td>${{ "%.2f"|format(i.total - i.paid) }}</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Bank accounts</h2>
+<table><tr><th>Account</th><th>Type</th><th>Balance</th></tr>
+{% for b in banks %}<tr><td>{{ b.name }}</td><td>{{ b.kind }}</td><td>${{ "%.2f"|format(b.balance) }}</td></tr>{% endfor %}
+</table>
+<form method="post" action="/accounting/bank" class="row"><input name="name" placeholder="Account name" required>
+<select name="kind"><option>operating</option><option>trust</option></select>
+<button class="btn small" type="submit">Add bank account</button></form>
+<h3>Bank transactions</h3>
+<table><tr><th>Date</th><th>Account</th><th>Description</th><th>Amount</th><th>Reconciled</th></tr>
+{% for t in txns %}<tr><td>{{ t.date }}</td><td>{{ t.name }}</td><td>{{ t.description }}</td><td>${{ "%.2f"|format(t.amount) }}</td><td>{{ "yes" if t.reconciled else "no" }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

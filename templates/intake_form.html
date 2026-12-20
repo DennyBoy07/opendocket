@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ form.name }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:40px auto">
+<h1>{{ form.name }}</h1>
+<form method="post">
+{% for f in fields %}<label>{{ f.replace("_"," ").title() }}</label><input name="{{ f }}" {% if f=='email' %}type="email"{% endif %}>{% endfor %}
+<button class="btn" type="submit">Submit</button></form>
+</div>
+{% endblock %}

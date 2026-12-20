@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<h1>Documents</h1>
+<div class="card"><h2>Upload</h2>
+<form method="post" enctype="multipart/form-data" class="row">
+<input type="file" name="file" required>
+<select name="matter_id"><option value="">— No matter —</option>{% for m in matters %}<option value="{{ m.id }}">{{ m.number }} — {{ m.title }}</option>{% endfor %}</select>
+<input name="folder" value="General"><button class="btn" type="submit">Upload</button></form></div>
+<p><a class="btn ghost" href="/documents/template">Generate from template (merge fields) →</a></p>
+<table><tr><th>Name</th><th>Matter</th><th>Folder</th><th>Version</th><th>Size</th><th></th></tr>
+{% for d in docs %}<tr><td>{{ d.name }}</td><td>{{ d.number }}</td><td>{{ d.folder }}</td><td>v{{ d.version }}</td><td>{{ d.size }} B</td>
+<td><form method="post" action="/documents/{{ d.id }}/version"><button class="btn small ghost" type="submit">New version</button></form>
+<a class="btn small ghost" href="/documents/{{ d.id }}/sign">E-sign →</a></td></tr>{% endfor %}
+</table>
+{% endblock %}

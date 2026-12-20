@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}E-sign — {{ doc.name }}{% endblock %}
+{% block content %}
+<h1>E-sign: {{ doc.name }}</h1>
+<div class="card"><form method="post" class="row">
+<select name="signer_contact_id">{% for c in contacts %}<option value="{{ c.id }}">{{ c.first_name }} {{ c.last_name }}{{ c.company }} — {{ c.email }}</option>{% endfor %}</select>
+<button class="btn" type="submit">Request signature</button></form>
+<p class="muted">The signer gets a link to a signing page where they type their name; the time, name and IP are recorded in the audit trail. For a qualified e-signature provider (DocuSign etc.), connect it in Settings → Integrations — this built-in flow is a self-sign slot.</p></div>
+<h2>Signature requests</h2>
+<table><tr><th>Signer</th><th>Status</th><th>Signed at</th><th>Link</th></tr>
+{% for r in reqs %}<tr><td>{{ r.first_name }} {{ r.last_name }}</td><td>{{ r.status }}</td><td>{{ r.signed_at }}</td><td><a href="/sign/{{ r.id }}">/sign/{{ r.id }}</a></td></tr>{% endfor %}
+</table>
+{% endblock %}

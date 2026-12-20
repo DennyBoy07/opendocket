@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Firm dashboard</h1>
+<div class="grid">
+  <div class="stat"><b>{{ stats.matters_open }}</b><span>Open matters ({{ stats.matters_total }} total)</span></div>
+  <div class="stat"><b>{{ stats.leads_new }}</b><span>New leads</span></div>
+  <div class="stat"><b>{{ stats.tasks_open }}</b><span>Open tasks</span></div>
+  <div class="stat"><b>{{ "%.1f"|format(stats.unbilled_hours) }}h</b><span>Unbilled time</span></div>
+  <div class="stat"><b>${{ "%.2f"|format(stats.ar) }}</b><span>Accounts receivable</span></div>
+  <div class="stat"><b>${{ "%.2f"|format(stats.trust_total) }}</b><span>Trust funds held</span></div>
+</div>
+<div class="card">
+  <h2>Upcoming deadlines</h2>
+  {% if upcoming %}
+  <table><tr><th>Due</th><th>Deadline</th><th>Rule</th></tr>
+  {% for d in upcoming %}<tr><td>{{ d.due_date }}</td><td>{{ d.title }}</td><td class="mono">{{ d.rule_id }}</td></tr>{% endfor %}
+  </table>
+  {% else %}<p class="muted">No open deadlines. Compute one from a matter with the court-rules engine.</p>{% endif %}
+  <p><a class="btn small" href="/calendar">Open calendar →</a></p>
+</div>
+<div class="card">
+  <h2>Recent matters</h2>
+  <table><tr><th>No.</th><th>Matter</th><th>Client</th><th>Stage</th><th>Status</th></tr>
+  {% for m in matters %}<tr><td class="mono">{{ m.number }}</td>
+    <td><a href="/matters/{{ m.id }}">{{ m.title }}</a></td>
+    <td>{{ m.first_name }} {{ m.last_name }}{{ m.company }}</td>
+    <td>{{ m.stage }}</td><td><span class="pill {{ m.status }}">{{ m.status }}</span></td></tr>{% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Recent activity</h2>
+  <table><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr>
+  {% for a in activity %}<tr><td class="mono">{{ a.created }}</td><td>{{ a.actor }}</td><td>{{ a.action }}</td><td>{{ a.detail }}</td></tr>{% endfor %}
+  </table>
+  <p><a href="/audit">Full audit trail →</a></p>
+</div>
+{% endblock %}

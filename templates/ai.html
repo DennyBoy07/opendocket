@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}AI assistant{% endblock %}
+{% block content %}
+<h1>AI assistant (bring your own key)</h1>
+<p class="muted">{% if has_key %}Live model connected ({{ "key set" }}).{% else %}No API key set — drafts are generated offline from the matter record. Add your own key in Settings → AI to use a live model.{% endif %} The assistant only ever sees the matter you pick; nothing is sent anywhere until you run it.</p>
+<div class="card"><form method="post" class="row">
+<select name="matter_id">{% for m in matters %}<option value="{{ m.id }}">{{ m.number }} — {{ m.title }}</option>{% endfor %}</select>
+<select name="kind"><option value="update">Draft client status update</option><option value="bill">Draft bill narrative</option><option value="tasks">List follow-up tasks</option></select>
+<button class="btn" type="submit">Draft</button></form></div>
+{% if result %}<div class="card"><h2>Draft</h2><pre>{{ result }}</pre><p class="muted">Review before sending — the assistant can be wrong. Legal research over a 1B-document corpus (Clio Work) is not included: that corpus is closed; the BYOK slot above researches the firm's own documents.</p></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ c.first_name }} {{ c.last_name }}{{ c.company }}{% endblock %}
+{% block content %}
+<h1>{{ c.first_name }} {{ c.last_name }}{{ c.company }}</h1>
+<p class="muted">{{ c.email }} · {{ c.phone }} · {{ c.address }}</p>
+{% if c.notes %}<div class="card">{{ c.notes }}</div>{% endif %}
+<h2>Matters as client</h2>
+<table><tr><th>No.</th><th>Matter</th><th>Status</th></tr>
+{% for m in matters %}<tr><td>{{ m.number }}</td><td><a href="/matters/{{ m.id }}">{{ m.title }}</a></td><td>{{ m.status }}</td></tr>{% endfor %}
+</table>
+<h2>Party on</h2>
+<table><tr><th>Matter</th><th>Role</th></tr>
+{% for p in parties %}<tr><td><a href="/matters/{{ p.matter_id }}">{{ p.number }} — {{ p.title }}</a></td><td>{{ p.role }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

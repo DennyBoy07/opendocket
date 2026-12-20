@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Import{% endblock %}
+{% block content %}
+<h1>Import CSV</h1>
+<p class="muted">Contacts CSV columns: first_name, last_name, company, email, phone. Matters CSV columns: number, title, client_email, practice_area, status, open_date. This matches Clio's own CSV export, so a Clio export can be imported directly.</p>
+<div class="card"><form method="post" enctype="multipart/form-data" class="row">
+<select name="kind"><option value="contacts">Contacts</option><option value="matters">Matters</option></select>
+<input type="file" name="file" accept=".csv" required>
+<button class="btn" type="submit">Import</button></form></div>
+{% if imported %}<div class="card"><b>{{ imported }}</b></div>{% endif %}
+{% endblock %}

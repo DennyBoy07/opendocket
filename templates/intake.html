@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Intake (Grow){% endblock %}
+{% block content %}
+<h1>Client intake (Grow)</h1>
+<div class="card"><h2>Capture a lead</h2>
+<form method="post" class="row">
+<input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email">
+<input name="phone" placeholder="Phone"><input name="source" placeholder="Source, e.g. Google">
+<input name="practice_area" placeholder="Practice area"><input name="notes" placeholder="Notes">
+<button class="btn" type="submit">Add lead</button></form></div>
+<div class="kanban">
+{% for s in stages %}<div class="col"><h3>{{ s }}</h3>
+{% for l in by_stage[s] %}<div class="item"><b>{{ l.name }}</b><br>{{ l.email }}<br><span class="muted">{{ l.practice_area }} · {{ l.source }}</span><br>
+<form method="post" action="/intake/{{ l.id }}/stage"><select name="stage">{% for st in stages %}<option {% if st==s %}selected{% endif %}>{{ st }}</option>{% endfor %}</select><button class="btn small ghost" type="submit">Move</button></form>
+{% if s=='Hired' or s=='Consultation' %}<form method="post" action="/intake/{{ l.id }}/convert"><button class="btn small" type="submit">Convert to matter</button></form>{% endif %}
+</div>{% endfor %}
+</div>{% endfor %}
+</div>
+<div class="card"><h2>Book a consultation</h2>
+<form method="post" action="/intake/appointment" class="row">
+<input name="title" placeholder="Consultation — client name" required>
+<input name="start" type="date" value="{{ today }}" required>
+<button class="btn small" type="submit">Book</button></form>
+<table><tr><th>When</th><th>Appointment</th><th>Status</th></tr>
+{% for a in appts %}<tr><td>{{ a.start }}</td><td>{{ a.title }}</td><td>{{ a.status }}</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Intake forms (public links)</h2>
+{% for f in forms %}<p><b>{{ f.name }}</b> — <a href="/intake/form/{{ f.id }}">/intake/form/{{ f.id }}</a> <span class="muted">(put this link on the firm website)</span></p>{% endfor %}
+<form method="post" action="/intake/forms" class="row">
+<input name="name" placeholder="Form name" required><input name="fields" value="name,email,phone,practice_area,notes">
+<button class="btn small" type="submit">Create form</button></form></div>
+{% endblock %}

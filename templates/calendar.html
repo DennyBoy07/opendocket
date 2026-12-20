@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Calendar{% endblock %}
+{% block content %}
+<h1>Calendar &amp; deadlines</h1>
+<p><a class="btn ghost" href="/calendar/ics">Export ICS (Google / Outlook)</a>
+<span class="muted">Two-way Google/Outlook sync is a BYOK slot in Settings → Integrations: connect the firm's Google or Microsoft account and the ICS feed syncs both ways.</span></p>
+<div class="card"><h2>Add event</h2>
+<form method="post" class="row">
+<input name="title" placeholder="Event title" required>
+<select name="matter_id"><option value="">— No matter —</option>{% for m in matters %}<option value="{{ m.id }}">{{ m.number }} — {{ m.title }}</option>{% endfor %}</select>
+<input name="start" type="date" value="{{ today }}" required>
+<select name="kind"><option>event</option><option>meeting</option><option>conference</option><option>hearing</option><option>filing</option></select>
+<input name="notes" placeholder="Notes"><button class="btn" type="submit">Add event</button></form></div>
+<h2>Open deadlines</h2>
+<table><tr><th>Due</th><th>Deadline</th><th>Matter</th><th>Rule</th><th></th></tr>
+{% for d in deadlines %}<tr><td>{{ d.due_date }}</td><td>{{ d.title }}</td><td>{{ d.number }}</td><td class="mono">{{ d.rule_id }}</td>
+<td><form method="post" action="/deadlines/{{ d.id }}/close"><button class="btn small ghost" type="submit">Done</button></form></td></tr>{% endfor %}
+</table>
+<h2>Events</h2>
+<table><tr><th>Date</th><th>Event</th><th>Matter</th><th>Type</th></tr>
+{% for e in events %}<tr><td>{{ e.start }}</td><td>{{ e.title }}</td><td>{{ e.number }}</td><td>{{ e.kind }}</td></tr>{% endfor %}
+</table>
+<h2>Court-rules engine — rule packs</h2>
+<table><tr><th>Rule</th><th>Jurisdiction</th><th>Days</th><th>Trigger</th></tr>
+{% for rid, r in rules.items() %}<tr><td class="mono">{{ rid }}</td><td>{{ r.jurisdiction }}</td><td>{{ r.days }} ({{ r.counting }})</td><td>{{ r.trigger }}</td></tr>{% endfor %}
+</table>
+{% endblock %}
